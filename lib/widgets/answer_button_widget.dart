@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+
+class AnswerButtonWidget extends StatelessWidget {
+  final String label;
+  final void Function() onPressed;
+
+  const AnswerButtonWidget({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+      child: Text(label, textAlign: TextAlign.center),
+    );
+  }
+}
