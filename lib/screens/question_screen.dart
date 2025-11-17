@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:traffic_rules/widgets/answer_button_widget.dart';
+import 'package:traffic_rules/widgets/hadding_text.dart';
+import 'package:traffic_rules/widgets/padded_container.dart';
 
 class QuestionScreen extends StatelessWidget {
   const QuestionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20),
-      width: double.infinity,
+    return PaddedContainer(
       child: Column(
         children: [
+          HaddingText('Вопрос 1 из 5'),
           SizedBox(height: 30),
           Expanded(
             child: Text(
@@ -26,28 +27,19 @@ class QuestionScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AnswerButtonWidget(
-                  onPressed: () {},
-                  label:
-                    'Разрешается',
-                ),
+                AnswerButtonWidget(onPressed: () {}, label: 'Разрешается'),
+                SizedBox(height: 10),
+                AnswerButtonWidget(onPressed: () {}, label: 'Запрещается'),
                 SizedBox(height: 10),
                 AnswerButtonWidget(
                   onPressed: () {},
                   label:
-                    'Запрещается',
+                      'Разрешается только при использовании устройства не требующего использования рук',
                 ),
                 SizedBox(height: 10),
                 AnswerButtonWidget(
                   onPressed: () {},
-                  label:
-                    'Разрешается только при использовании устройства не требующего использования рук',
-                ),
-                SizedBox(height: 10),
-                AnswerButtonWidget(
-                  onPressed: () {},
-                  label:
-                    'Разрешается олько при скорости движения 20 км/ч',
+                  label: 'Разрешается олько при скорости движения 20 км/ч',
                 ),
               ],
             ),

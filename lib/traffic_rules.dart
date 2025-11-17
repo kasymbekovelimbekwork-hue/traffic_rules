@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:traffic_rules/screens/home_screen.dart';
 import 'package:traffic_rules/screens/question_screen.dart';
+import 'package:traffic_rules/screens/results_screen.dart';
 import 'package:traffic_rules/widgets/decorated_container_widget.dart';
 
 class TrafficRules extends StatefulWidget {
@@ -11,7 +12,7 @@ class TrafficRules extends StatefulWidget {
 }
 
 class _TrafficRulesState extends State<TrafficRules> {
-  var currentScreen = 'home';
+  var currentScreen = 'results';
 
   void startTest() {
     setState(() {
@@ -24,24 +25,14 @@ class _TrafficRulesState extends State<TrafficRules> {
     Widget screen;
     if (currentScreen == 'question') {
       screen = QuestionScreen();
+    } else if (currentScreen == 'results') {
+      screen = ResultsScreen();
     } else {
       screen = HomeScreen(onTestStarted: startTest);
     }
 
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            'Вопрос 1 из 5',
-            style: TextStyle(
-              color: Colors.deepPurple.shade700,
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        body: DecoratedContainerWidget(child: screen),
-      ),
+      home: Scaffold(body: DecoratedContainerWidget(child: screen)),
     );
   }
 }
