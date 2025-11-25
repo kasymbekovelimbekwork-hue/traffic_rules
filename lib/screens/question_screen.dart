@@ -4,7 +4,8 @@ import 'package:traffic_rules/widgets/hadding_text.dart';
 import 'package:traffic_rules/widgets/padded_container.dart';
 
 class QuestionScreen extends StatelessWidget {
-  const QuestionScreen({super.key});
+  final void Function() onAnswered;
+  const QuestionScreen({required this.onAnswered,super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -27,18 +28,18 @@ class QuestionScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AnswerButtonWidget(onPressed: () {}, label: 'Разрешается'),
+                AnswerButtonWidget(onPressed: onAnswered, label: 'Разрешается'),
                 SizedBox(height: 10),
-                AnswerButtonWidget(onPressed: () {}, label: 'Запрещается'),
+                AnswerButtonWidget(onPressed: onAnswered, label: 'Запрещается'),
                 SizedBox(height: 10),
                 AnswerButtonWidget(
-                  onPressed: () {},
+                  onPressed: onAnswered,
                   label:
                       'Разрешается только при использовании устройства не требующего использования рук',
                 ),
                 SizedBox(height: 10),
                 AnswerButtonWidget(
-                  onPressed: () {},
+                  onPressed: onAnswered,
                   label: 'Разрешается олько при скорости движения 20 км/ч',
                 ),
               ],

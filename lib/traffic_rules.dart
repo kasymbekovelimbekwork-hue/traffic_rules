@@ -12,7 +12,7 @@ class TrafficRules extends StatefulWidget {
 }
 
 class _TrafficRulesState extends State<TrafficRules> {
-  var currentScreen = 'results';
+  var currentScreen = 'hone';
 
   void startTest() {
     setState(() {
@@ -20,13 +20,25 @@ class _TrafficRulesState extends State<TrafficRules> {
     });
   }
 
+  void answerQuestion() {
+    setState(() {
+      currentScreen = 'results';
+    });
+  }
+
+  void testRextart() {
+    setState(() {
+      currentScreen = 'home';
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     Widget screen;
     if (currentScreen == 'question') {
-      screen = QuestionScreen();
+      screen = QuestionScreen(onAnswered: answerQuestion);
     } else if (currentScreen == 'results') {
-      screen = ResultsScreen();
+      screen = ResultsScreen(onTestRestarted: testRextart);
     } else {
       screen = HomeScreen(onTestStarted: startTest);
     }

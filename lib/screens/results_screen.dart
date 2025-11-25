@@ -4,7 +4,8 @@ import 'package:traffic_rules/widgets/padded_container.dart';
 import 'package:traffic_rules/widgets/result_question.dart';
 
 class ResultsScreen extends StatelessWidget {
-  const ResultsScreen({super.key});
+  final void Function() onTestRestarted;
+  const ResultsScreen({required this.onTestRestarted,super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +23,22 @@ class ResultsScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: 30),
-          Expanded(child: Column(children: [ResultQuestion()])),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  ResultQuestion(index: 1),
+                  ResultQuestion(index: 2),
+                  ResultQuestion(index: 3),
+                  ResultQuestion(index: 4),
+                  ResultQuestion(index: 5),
+                ],
+              ),
+            ),
+          ),
           SizedBox(height: 20),
           ElevatedButton.icon(
-            onPressed: () {},
+            onPressed: onTestRestarted,
             label: Text('Пройти тест заново'),
             icon: Icon(Icons.restart_alt_outlined),
           ),
