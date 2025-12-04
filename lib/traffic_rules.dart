@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:traffic_rules/data/question_data.dart';
 import 'package:traffic_rules/screens/home_screen.dart';
 import 'package:traffic_rules/screens/question_screen.dart';
 import 'package:traffic_rules/screens/results_screen.dart';
@@ -12,7 +13,8 @@ class TrafficRules extends StatefulWidget {
 }
 
 class _TrafficRulesState extends State<TrafficRules> {
-  var currentScreen = 'hone';
+  var currentScreen = 'home';
+  int currentQuestionIndex = 0;
 
   void startTest() {
     setState(() {
@@ -36,7 +38,12 @@ class _TrafficRulesState extends State<TrafficRules> {
   Widget build(BuildContext context) {
     Widget screen;
     if (currentScreen == 'question') {
-      screen = QuestionScreen(onAnswered: answerQuestion);
+      screen = QuestionScreen(
+        onAnswered: answerQuestion,
+        currentQueastion: question[currentQuestionIndex],
+        questionIndex: currentQuestionIndex + 1,
+        totalQuestions: 5,
+      );
     } else if (currentScreen == 'results') {
       screen = ResultsScreen(onTestRestarted: testRextart);
     } else {
