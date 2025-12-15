@@ -5,7 +5,14 @@ import 'package:traffic_rules/widgets/result_question.dart';
 
 class ResultsScreen extends StatelessWidget {
   final void Function() onTestRestarted;
-  const ResultsScreen({required this.onTestRestarted,super.key});
+  final List<String> userAnswers;
+  const ResultsScreen({
+    super.key,
+    required this.onTestRestarted,
+    required this.userAnswers,
+  });
+
+  getSummaryItems() {}
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +22,7 @@ class ResultsScreen extends StatelessWidget {
           HaddingText('Результат'),
           SizedBox(height: 30),
           Text(
-            '3 из 5',
+            '1 из 5',
             style: TextStyle(
               fontSize: 48,
               fontWeight: FontWeight.bold,

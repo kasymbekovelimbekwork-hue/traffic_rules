@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:traffic_rules/data/question_data.dart';
 import 'package:traffic_rules/models/question.dart';
 import 'package:traffic_rules/widgets/answer_button_widget.dart';
 import 'package:traffic_rules/widgets/hadding_text.dart';
 import 'package:traffic_rules/widgets/padded_container.dart';
 
 class QuestionScreen extends StatelessWidget {
-  final void Function() onAnswered;
+  final void Function(String ansewText) onAnswered;
   final Question currentQueastion;
   final int questionIndex;
   final int totalQuestions;
@@ -21,7 +20,10 @@ class QuestionScreen extends StatelessWidget {
   List<Widget> buildAnswerButtons() {
     return currentQueastion.answers
         .map(
-          (answer) => AnswerButtonWidget(onPressed: onAnswered, label: answer),
+          (answer) => AnswerButtonWidget(
+            onPressed: () => onAnswered(answer),
+            label: answer,
+          ),
         )
         .toList();
   }

@@ -15,6 +15,7 @@ class TrafficRules extends StatefulWidget {
 class _TrafficRulesState extends State<TrafficRules> {
   var currentScreen = 'home';
   int currentQuestionIndex = 0;
+  List<String> selectedAnswers = [];
 
   void startTest() {
     setState(() {
@@ -22,9 +23,15 @@ class _TrafficRulesState extends State<TrafficRules> {
     });
   }
 
-  void answerQuestion() {
+  void answerQuestion(String userAnswer) {
     setState(() {
-      currentScreen = 'results';
+      selectedAnswers.add(userAnswer);
+      if (currentQuestionIndex < question.length - 1) {
+        currentQuestionIndex++;
+      } else {
+        currentQuestionIndex = 0;
+        currentScreen = 'results';
+      }
     });
   }
 
@@ -42,10 +49,10 @@ class _TrafficRulesState extends State<TrafficRules> {
         onAnswered: answerQuestion,
         currentQueastion: question[currentQuestionIndex],
         questionIndex: currentQuestionIndex + 1,
-        totalQuestions: 5,
+        totalQuestions: question.length,
       );
     } else if (currentScreen == 'results') {
-      screen = ResultsScreen(onTestRestarted: testRextart);
+      screen = ResultsScreen(onTestRestarted: testRextart, userAnswers: selectedAnswers);
     } else {
       screen = HomeScreen(onTestStarted: startTest);
     }
