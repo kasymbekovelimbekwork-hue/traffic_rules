@@ -6,7 +6,7 @@ import 'package:traffic_rules/widgets/padded_container.dart';
 
 class QuestionScreen extends StatelessWidget {
   final void Function(String ansewText) onAnswered;
-  final Question currentQueastion;
+  final Questions currentQueastion;
   final int questionIndex;
   final int totalQuestions;
   const QuestionScreen({

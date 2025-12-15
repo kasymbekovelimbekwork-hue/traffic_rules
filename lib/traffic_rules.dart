@@ -26,7 +26,7 @@ class _TrafficRulesState extends State<TrafficRules> {
   void answerQuestion(String userAnswer) {
     setState(() {
       selectedAnswers.add(userAnswer);
-      if (currentQuestionIndex < question.length - 1) {
+      if (currentQuestionIndex < questions.length - 1) {
         currentQuestionIndex++;
       } else {
         currentQuestionIndex = 0;
@@ -47,9 +47,9 @@ class _TrafficRulesState extends State<TrafficRules> {
     if (currentScreen == 'question') {
       screen = QuestionScreen(
         onAnswered: answerQuestion,
-        currentQueastion: question[currentQuestionIndex],
+        currentQueastion: questions[currentQuestionIndex],
         questionIndex: currentQuestionIndex + 1,
-        totalQuestions: question.length,
+        totalQuestions: questions.length,
       );
     } else if (currentScreen == 'results') {
       screen = ResultsScreen(onTestRestarted: testRextart, userAnswers: selectedAnswers);

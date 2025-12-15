@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:traffic_rules/data/question_data.dart';
+import 'package:traffic_rules/models/summary.dart';
 import 'package:traffic_rules/widgets/hadding_text.dart';
 import 'package:traffic_rules/widgets/padded_container.dart';
 import 'package:traffic_rules/widgets/result_question.dart';
@@ -12,7 +14,15 @@ class ResultsScreen extends StatelessWidget {
     required this.userAnswers,
   });
 
-  getSummaryItems() {}
+  List<Summary> get summaryItems {
+    final List<Summary> summaryItems = [];
+
+    for (var i =0; i < questions.length; i++) {
+      
+    }
+
+  return summaryItems;
+  }
 
   @override
   Widget build(BuildContext context) {
