@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:traffic_rules/data/question_data.dart';
-import 'package:traffic_rules/models/summary.dart';
+import 'package:traffic_rules/models/summary_item.dart';
+import 'package:traffic_rules/widgets/action_buttons_style.dart';
 import 'package:traffic_rules/widgets/hadding_text.dart';
 import 'package:traffic_rules/widgets/padded_container.dart';
 import 'package:traffic_rules/widgets/result_question.dart';
@@ -14,50 +15,66 @@ class ResultsScreen extends StatelessWidget {
     required this.userAnswers,
   });
 
-  List<Summary> get summaryItems {
-    final List<Summary> summaryItems = [];
+  List<SummaryItem> get summaryItems {
+    final List<SummaryItem> summaryItems = [];
 
-    for (var i =0; i < questions.length; i++) {
-      
+    for (var i = 0; i < questions.length; i++) {
+      var question = questions[i];
+      summaryItems.add(
+        SummaryItem(
+          questionText: question.text,
+          correctAnswer: question.correctAnswer,
+          userAnswer: userAnswers[i],
+          queestionIndex: i + 1,
+        ),
+      );
     }
 
-  return summaryItems;
+    return summaryItems;
   }
 
   @override
   Widget build(BuildContext context) {
+    final totalQuestions = questions.length;
+    final correctAnswers = summaryItems
+        .where((item) => item.userAnswer == item.correctAnswer)
+        .length;
+
     return PaddedContainer(
       child: Column(
         children: [
           HaddingText('Результат'),
           SizedBox(height: 30),
           Text(
-            '1 из 5',
+            '$correctAnswers из $totalQuestions',
             style: TextStyle(
               fontSize: 48,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: Colors.blueAccent,
             ),
           ),
           SizedBox(height: 30),
           Expanded(
             child: SingleChildScrollView(
               child: Column(
-                children: [
-                  ResultQuestion(index: 1),
-                  ResultQuestion(index: 2),
-                  ResultQuestion(index: 3),
-                  ResultQuestion(index: 4),
-                  ResultQuestion(index: 5),
-                ],
+                children: summaryItems.map((item) {
+                  return ResultQuestion(
+                    index: item.queestionIndex,
+                    questionText: item.questionText,
+                    correctAnswer: item.correctAnswer,
+                    userAnswer: item.userAnswer,
+                  );
+                }).toList(),
               ),
             ),
           ),
           SizedBox(height: 20),
-          ElevatedButton.icon(
+          ActionButtonsStyle(
             onPressed: onTestRestarted,
-            label: Text('Пройти тест заново'),
-            icon: Icon(Icons.restart_alt_outlined),
+            child: Text(
+              'Пройти тест заново',
+              style: TextStyle(color: Colors.white),
+            ),
           ),
           SizedBox(height: 20),
         ],

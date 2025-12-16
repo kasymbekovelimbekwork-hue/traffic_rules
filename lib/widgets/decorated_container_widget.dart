@@ -8,11 +8,7 @@ class DecoratedContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: AlignmentGeometry.topLeft,
-          end: AlignmentGeometry.bottomRight,
-          colors: [Colors.deepPurple.shade700, Colors.deepPurple.shade100],
-        ),
+        color: Colors.white,
       ),
       child: child,
     );

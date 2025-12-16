@@ -9,7 +9,7 @@ class HaddingText extends StatelessWidget {
     return Text(
       haddingText,
       style: TextStyle(
-        color: Colors.white,
+        color: Colors.blueAccent,
         fontSize: 20,
         fontWeight: FontWeight.w600,
       ),

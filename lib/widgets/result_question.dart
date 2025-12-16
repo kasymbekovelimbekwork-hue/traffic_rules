@@ -4,7 +4,17 @@ import 'package:traffic_rules/widgets/question_number.dart';
 
 class ResultQuestion extends StatelessWidget {
   final int index;
-  const ResultQuestion({required this.index, super.key});
+  final String questionText;
+  final String correctAnswer;
+  final String userAnswer;
+
+  const ResultQuestion({
+    required this.index,
+    super.key,
+    required this.questionText,
+    required this.correctAnswer,
+   required this.userAnswer,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +27,7 @@ class ResultQuestion extends StatelessWidget {
             child: Text(
               index.toString(),
               style: TextStyle(
-                color: Colors.deepPurple.shade700,
+                color: Colors.white,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -28,16 +38,24 @@ class ResultQuestion extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Разрешается ли использоваяние во время движения?',
+                  questionText,
                   style: GoogleFonts.montserrat(
-                    color: Colors.white,
+                    color: Colors.grey.shade900,
                     fontWeight: FontWeight.bold,
                     height: 1.2,
                   ),
                 ),
-                SizedBox(height: 5),
+                SizedBox(height: 15),
                 Text(
-                  'Разрешается',
+                  'Ваш ответ:',
+                  style: GoogleFonts.ubuntu(
+                    color: Colors.grey.shade900,
+                    height: 1.2,
+                    fontWeight: FontWeight.bold
+                  ),
+                ),
+                Text(
+                  userAnswer,
                   style: GoogleFonts.ubuntu(
                     color: Colors.redAccent.shade400,
                     height: 1.2,
@@ -45,9 +63,17 @@ class ResultQuestion extends StatelessWidget {
                 ),
                 SizedBox(height: 5),
                 Text(
-                  'Разрешается только при использовании устройства не требующего использования рук',
+                  'Правильный ответ:',
                   style: GoogleFonts.ubuntu(
-                    color: Colors.lightGreenAccent.shade400,
+                    color: Colors.grey.shade900,
+                    height: 1.2,
+                    fontWeight: FontWeight.bold
+                  ),
+                ),
+                Text(
+                  correctAnswer,
+                  style: GoogleFonts.ubuntu(
+                    color: Colors.green.shade800,
                     height: 1.2,
                   ),
                 ),

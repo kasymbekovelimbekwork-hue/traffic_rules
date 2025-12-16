@@ -11,7 +11,7 @@ class QuestionNumber extends StatelessWidget {
       height: 30,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Colors.blueAccent,
         borderRadius: BorderRadius.circular(10),
       ),
       child: child,

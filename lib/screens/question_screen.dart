@@ -40,7 +40,7 @@ class QuestionScreen extends StatelessWidget {
               currentQueastion.text,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white,
+                color: Colors.grey.shade900,
                 fontWeight: FontWeight.bold,
               ),
             ),

@@ -35,8 +35,9 @@ class _TrafficRulesState extends State<TrafficRules> {
     });
   }
 
-  void testRextart() {
+  void testRestart() {
     setState(() {
+      selectedAnswers = [];
       currentScreen = 'home';
     });
   }
@@ -52,7 +53,7 @@ class _TrafficRulesState extends State<TrafficRules> {
         totalQuestions: questions.length,
       );
     } else if (currentScreen == 'results') {
-      screen = ResultsScreen(onTestRestarted: testRextart, userAnswers: selectedAnswers);
+      screen = ResultsScreen(onTestRestarted: testRestart, userAnswers: selectedAnswers);
     } else {
       screen = HomeScreen(onTestStarted: startTest);
     }
